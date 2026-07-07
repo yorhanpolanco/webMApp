@@ -1,0 +1,298 @@
+:root {
+  --bg-color: #f3f3f3;
+  --surface-color: #ffffff;
+  --text-primary: #1a1a1a;
+  --text-secondary: #5e5e5e;
+  --primary-color: #0067c0;
+  --primary-hover: #005a9e;
+  --primary-active: #004c87;
+  --border-color: #e5e5e5;
+  --border-radius: 8px;
+  --success-color: #107c10;
+  --error-color: #c50f1f;
+  --error-bg: #fdf3f4;
+  --focus-ring: rgba(0, 103, 192, 0.4);
+  
+  --status-waiting: #8b8b8b;
+  --status-converting: #0067c0;
+  --status-completed: #107c10;
+  --status-cancelled: #d13438;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-color: #202020;
+    --surface-color: #2b2b2b;
+    --text-primary: #ffffff;
+    --text-secondary: #cccccc;
+    --primary-color: #4cc2ff;
+    --primary-hover: #47b1eb;
+    --primary-active: #42a3d9;
+    --border-color: #333333;
+    --error-bg: #442726;
+    --success-color: #6ccb5f;
+    --error-color: #ff99a4;
+    
+    --status-waiting: #999999;
+    --status-converting: #4cc2ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.5;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.titlebar {
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  background-color: transparent;
+  user-select: none;
+}
+
+.drag-region {
+  flex: 1;
+  -webkit-app-region: drag;
+  height: 100%;
+}
+
+.title-text {
+  position: absolute;
+  left: 16px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.container {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.icon-container {
+  width: 48px;
+  height: 48px;
+  background-color: var(--primary-color);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.header-icon {
+  width: 28px;
+  height: 28px;
+  color: #ffffff;
+}
+
+.header h1 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.action-bar {
+  margin-bottom: 24px;
+}
+
+.btn {
+  padding: 8px 20px;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  outline: none;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+}
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+}
+.btn-primary:active:not(:disabled) {
+  background-color: var(--primary-active);
+}
+@media (prefers-color-scheme: dark) {
+  .btn-primary {
+    color: #000000;
+  }
+}
+
+.btn-sm {
+  padding: 4px 12px;
+  font-size: 12px;
+}
+
+.btn-cancel {
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+.btn-cancel:hover {
+  background-color: rgba(209, 52, 56, 0.1);
+  color: var(--error-color);
+  border-color: var(--error-color);
+}
+@media (prefers-color-scheme: dark) {
+  .btn-cancel {
+    color: var(--text-primary);
+  }
+}
+
+.btn-folder {
+  background-color: transparent;
+  border: 1px solid var(--primary-color);
+  color: var(--primary-color);
+}
+.btn-folder:hover {
+  background-color: rgba(0, 103, 192, 0.1);
+}
+
+.jobs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-bottom: 24px;
+}
+
+.job-card {
+  background-color: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--status-waiting);
+  border-radius: var(--border-radius);
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+  transition: all 0.3s ease;
+}
+
+.job-card.status-converting {
+  border-left-color: var(--status-converting);
+}
+.job-card.status-completed {
+  border-left-color: var(--status-completed);
+}
+.job-card.status-error {
+  border-left-color: var(--status-cancelled);
+}
+.job-card.status-cancelled {
+  border-left-color: var(--border-color);
+  opacity: 0.6;
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.job-info {
+  flex: 1;
+  min-width: 0;
+  padding-right: 12px;
+}
+
+.job-name {
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.job-meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-top: 2px;
+}
+
+.progress-container {
+  width: 100%;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.progress-bar-bg {
+  height: 6px;
+  background-color: var(--border-color);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background-color: var(--status-waiting);
+  width: 0%;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.job-card.status-converting .progress-bar-fill {
+  background-color: var(--status-converting);
+}
+.job-card.status-completed .progress-bar-fill {
+  background-color: var(--status-completed);
+}
+.job-card.status-error .progress-bar-fill {
+  background-color: var(--status-cancelled);
+}
+
+.job-error {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  font-size: 12px;
+  border-radius: 4px;
+}

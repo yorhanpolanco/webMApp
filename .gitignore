@@ -1,0 +1,31 @@
+# Dependencias
+node_modules/
+
+# Archivos de compilación de Electron (Ejecutables, carpetas empaquetadas, etc.)
+dist/
+dist-out/
+build/
+*.exe
+
+# Logs y depuración
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+
+# Variables de entorno
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos temporales generados
+*.test-write-permission
+*.log

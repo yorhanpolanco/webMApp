@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Convertidor de Videos MP4 a WebM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="titlebar">
+    <div class="drag-region"></div>
+    <div class="title-text">Convertidor de Videos MP4 a WebM</div>
+  </div>
+
+  <main class="container">
+    <header class="header">
+      <div class="icon-container">
+        <svg class="header-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+          <line x1="7" y1="2" x2="7" y2="22"></line>
+          <line x1="17" y1="2" x2="17" y2="22"></line>
+          <line x1="2" y1="12" x2="22" y2="12"></line>
+          <line x1="2" y1="7" x2="7" y2="7"></line>
+          <line x1="2" y1="17" x2="7" y2="17"></line>
+          <line x1="17" y1="17" x2="22" y2="17"></line>
+          <line x1="17" y1="7" x2="22" y2="7"></line>
+        </svg>
+      </div>
+      <div>
+        <h1>Convertidor Múltiple a WebM</h1>
+        <p class="subtitle">Agrega múltiples videos. Hasta 3 conversiones se ejecutarán simultáneamente.</p>
+      </div>
+    </header>
+
+    <section class="action-bar">
+      <button id="btnBrowse" class="btn btn-primary">
+        + Agregar Videos MP4
+      </button>
+    </section>
+
+    <!-- Contenedor dinámico de tareas -->
+    <div id="jobsContainer" class="jobs-grid">
+      <!-- Los jobs se insertarán aquí dinámicamente -->
+    </div>
+  </main>
+
+  <!-- Template para una tarjeta de Job -->
+  <template id="jobTemplate">
+    <div class="job-card">
+      <div class="job-header">
+        <div class="job-info">
+          <div class="job-name"></div>
+          <div class="job-meta"></div>
+        </div>
+        <button class="btn btn-sm btn-cancel">Cancelar</button>
+        <button class="btn btn-sm btn-folder" style="display: none;">Carpeta</button>
+      </div>
+      
+      <div class="progress-container">
+        <div class="progress-header">
+          <span class="progress-status">Esperando...</span>
+          <span class="progress-percent">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div class="progress-bar-fill"></div>
+        </div>
+      </div>
+
+      <div class="job-error" style="display: none;"></div>
+    </div>
+  </template>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
